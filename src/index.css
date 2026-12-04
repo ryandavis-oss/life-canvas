@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #2b2420;
+  --color-paper: #f6f1e7;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, ui-serif, serif;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-white/70 p-4 shadow-sm ring-1 ring-ink/5;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink/10 bg-white px-3 py-2.5 text-base outline-none focus:border-ink/40;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium tracking-wide text-ink/60 uppercase;
+  }
+  .btn-primary {
+    @apply rounded-full bg-ink px-5 py-3 text-paper transition-transform active:scale-95 disabled:opacity-30;
+  }
+  .btn-ghost {
+    @apply h-10 w-10 rounded-full text-2xl text-ink/60 active:bg-ink/10;
+  }
+  .chip {
+    @apply rounded-full bg-ink/5 px-4 py-2 text-sm transition-colors active:bg-ink/15;
+  }
+  .stepper {
+    @apply h-8 w-8 rounded-full bg-white text-lg leading-none shadow-sm ring-1 ring-ink/10 active:scale-90;
+  }
+}
